@@ -64,8 +64,7 @@ const css = fs.readFileSync(path.join(ROOT, 'src/style.css'), 'utf8')
 const I = {
   logo: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   help: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.8c0 1.7-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
-  globe: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5c-2.6-2.8-3.8-6-3.8-9.5S9.4 5.3 12 2.5"/></svg>',
-  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  lang: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1m14 20-5-10-5 10m2-4h6"/></svg>',
   copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
   dl: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
   ok: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.5 2.6 2.6L16 9.7"/></svg>'
@@ -114,42 +113,43 @@ ${p.jsonld ? `<script type="application/ld+json">${json(p.jsonld)}</script>` : '
 }
 
 function header(L, current) {
-  // Original design: logo + one "?" button whose menu holds the useful links (now real links) and the languages.
+  // Original design: logo on the left; on the right the "?" menu (useful links) and the language menu.
   const n = L.nav, en = L.lang !== 'en' ? ' hreflang="en"' : '';
   const cur = p => p === current ? ' aria-current="page"' : '';
   const own = [['/faq/', n.faq], ['/how-it-works/', n.howItWorks], ['/blog/', n.blog], ['/about/', n.about], ['/privacy/', n.privacy]];
   const langs = LANGS.map(l => `<a href="${l.path}" hreflang="${l.lang}" lang="${l.lang}"${l === L && current === L.path ? ' aria-current="page"' : ''}>${l.native}</a>`).join('');
   return `<header class="top">
 <a class="logo" href="${L.path}"><i>${I.logo}</i><b dir="ltr">broken<span>.links</span></b></a>
+<div class="tb">
 <details class="mw dd"><summary class="ico" aria-label="${esc(n.help)}">${I.help}</summary>
 <nav class="menu" aria-label="${esc(n.help)}">
 ${own.map(([h, t]) => `<a href="${h}"${en}${cur(h)}>${esc(t)}</a>`).join('')}
 <hr>
 <a href="${LINKS.issues}">${esc(n.feedback)}</a>
 <a href="${LINKS.repo}">${esc(n.sourceCode)}</a>
-<hr>
-<div class="langs" role="group" aria-label="${esc(n.language)}">${langs}</div>
-<hr>
-<small><bdi>© broken.links ${YEAR}</bdi></small>
 </nav>
 </details>
+<details class="mw dd"><summary class="ico" aria-label="${esc(n.language)}">${I.lang}</summary>
+<nav class="menu langm" aria-label="${esc(n.language)}">${langs}</nav>
+</details>
+</div>
 </header>`;
 }
 
 function footer(L, current) {
+  // Discreet: one small centred line at the bottom of the screen.
   const n = L.nav, en = L.lang !== 'en' ? ' hreflang="en"' : '';
   const own = [['/how-it-works/', n.howItWorks], ['/faq/', n.faq], ['/blog/', n.blog], ['/about/', n.about], ['/privacy/', n.privacy]];
-  const ext = [[LINKS.repo, n.sourceCode], [LINKS.license, n.license], [LINKS.contrib, n.contribute], [LINKS.issues, n.bugs]];
-  return `<footer class="foot"><div class="in">
-<p>${esc(n.tagline)}</p>
-<nav aria-label="${esc(n.menu)}"><a href="${L.path}">${esc(n.home)}</a>${own.map(([h, t]) => `<a href="${h}"${en}${h === current ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
-<nav aria-label="GitHub">${ext.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</nav>
-<nav class="langs" aria-label="${esc(n.language)}">${LANGS.map(l => `<a href="${l.path}" hreflang="${l.lang}" lang="${l.lang}"${l === L && current === L.path ? ' aria-current="page"' : ''}>${l.native}</a>`).join('')}</nav>
-<p>© ${YEAR} ${NAME} · <a href="${LINKS.license}">${esc(n.license)}</a></p>
-</div></footer>`;
+  return `<footer class="foot">
+<nav aria-label="${esc(n.menu)}">${own.map(([h, t]) => `<a href="${h}"${en}${h === current ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}<a href="${LINKS.repo}">GitHub</a></nav>
+<small><bdi>© ${YEAR} broken.links</bdi> · <a href="${LINKS.license}">${esc(n.license)}</a></small>
+</footer>`;
 }
 
 /* ---------- homepage (one per language) ---------- */
+// H1 width in em (DM Sans 700, letter-spacing -.035em), measured with tools/h1-width.py, +2 %:
+// [small sizes (opsz 14), sizes >= 31px (opsz 28)]. Arabic uses the system font: measured in Chrome on macOS, +5 %, and may still wrap elsewhere.
+const H1W = {en: [11.9, 11.61], es: [17.43, 16.95], fr: [16.17, 15.68], de: [15.42, 15.02], pt: [17.16, 16.68], ar: [16.6, 16.6]};
 function tool(L) {
   const u = L.ui;
   return `<form class="card" id="f" novalidate aria-labelledby="tool-title">
@@ -194,8 +194,7 @@ function homeJsonld(L) {
       offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}, inLanguage: L.lang, featureList: L.features,
       image: OG, license: MIT, isBasedOn: {'@id': SITE + '/#source'}},
     {'@type': 'SoftwareSourceCode', '@id': SITE + '/#source', name: NAME, codeRepository: REPO, license: MIT,
-      programmingLanguage: ['JavaScript', 'PHP'], runtimePlatform: 'PHP 7.4+ with the cURL extension'},
-    {'@type': 'FAQPage', '@id': url + '#faq', inLanguage: L.lang, mainEntity: L.faq.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: text(f.a)}}))}
+      programmingLanguage: ['JavaScript', 'PHP'], runtimePlatform: 'PHP 7.4+ with the cURL extension'}
   ]};
 }
 
@@ -204,7 +203,6 @@ function faqHtml(list, h = 'h3') {
 }
 
 function home(L) {
-  const en = L.lang !== 'en' ? ' hreflang="en"' : '';
   const html = `${head({L, path: L.path, title: L.title, description: L.description, alternates: true, jsonld: homeJsonld(L)})}
 <body>
 <a class="skip" href="#u">${esc(L.ui.skip)}</a>
@@ -212,23 +210,15 @@ ${header(L, L.path)}
 <main>
 <div class="wrap">
 <section class="hero">
-<h1>${esc(L.h1)}</h1>
+<h1${H1W[L.lang] ? ` style="--w:${H1W[L.lang][0]};--W:${H1W[L.lang][1]}"` : ''}>${esc(L.h1)}</h1>
 <p class="lead">${esc(L.lead)}</p>
-<ul class="trust">${L.trust.map(t => `<li>${I.check}${esc(t)}</li>`).join('')}</ul>
 ${tool(L)}
-</section>
-</div>
-<div class="prose">
-${L.sections.map(s => `<section id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${esc(s.h2)}</h2>${fill(s.html)}</section>`).join('\n')}
-<section id="faq" class="faq" aria-labelledby="faq-h"><h2 id="faq-h">${esc(L.faqTitle)}</h2>
-${faqHtml(L.faq)}
-<p><a href="/faq/"${en}>${esc(L.faqMore)}</a></p>
 </section>
 </div>
 </main>
 ${footer(L, L.path)}
 <div id="toast" role="status"></div>
-<script type="application/json" id="i18n">${json(L.js)}</script>
+<script type="application/json" id="i18n">${json({...L.js, close: L.nav.close, alt: LANGS.map(l => [l.lang, l.path, l.banner, l.dir])})}</script>
 </body>
 </html>`;
   write(L.path.slice(1) + 'index.html', html);

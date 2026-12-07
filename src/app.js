@@ -14,10 +14,37 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
 });
 
+/* ---------- Language: remember the visitor's choice ---------- */
+const LANG_KEY = 'broken-links-lang';
+const saveLang = l => { try { localStorage.setItem(LANG_KEY, l); } catch {} };
+document.querySelectorAll('.langm a').forEach(a => a.addEventListener('click', () => saveLang(a.lang)));
+
 /* ---------- Checker (only on pages that include the tool) ---------- */
 const form = document.getElementById('f');
 if (form) {
 const L = JSON.parse(document.getElementById('i18n').textContent);
+
+/* Suggest the homepage in the browser's language, until the visitor picks one or closes the suggestion. */
+(() => {
+  const here = document.documentElement.lang;
+  let saved = null; try { saved = localStorage.getItem(LANG_KEY); } catch {}
+  if (saved) return;
+  for (const t of navigator.languages || [navigator.language || '']) {
+    const alt = L.alt.find(a => a[0] === t.slice(0, 2).toLowerCase());
+    if (!alt) continue;
+    if (alt[0] === here) return;
+    const [lang, path, text, dir] = alt;
+    const p = document.createElement('p'), a = document.createElement('a'), x = document.createElement('button');
+    p.className = 'sug';
+    a.href = path; a.lang = lang; a.hreflang = lang; a.dir = dir; a.textContent = text + (dir === 'rtl' ? ' ←' : ' →');
+    a.addEventListener('click', () => saveLang(lang));
+    x.type = 'button'; x.setAttribute('aria-label', L.close); x.textContent = '×';
+    x.addEventListener('click', () => { saveLang(here); p.remove(); });
+    p.append(a, x);
+    document.querySelector('.hero h1').after(p);
+    return;
+  }
+})();
 const API = '/check.php';     // server script that fetches pages and links
 const CONCURRENCY = 6;        // parallel requests
 const MAX_PAGES = 100;        // max pages crawled in “Whole site” mode

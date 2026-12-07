@@ -6,8 +6,17 @@ export const faqPage = {
   title: 'Broken Link Checker FAQ – How the Free Tool Works',
   description: 'Answers about our free broken link checker: what counts as broken, page limits, redirects, images, JavaScript links, exports and privacy.',
   h1: 'Broken Link Checker FAQ',
-  intro: 'Detailed answers about what the checker does, what it reports and its limits. For the basics, see the <a href="/#faq">questions on the homepage</a>.',
+  intro: 'Answers about what the checker does, what it reports and its limits.',
   faq: [
+    {q: 'How do I check broken links on my website?', a: 'Enter your website address in the field at the top of the <a href="/">homepage</a> and click “Check Broken Links”. The tool reads your pages, follows your internal links (up to 100 pages), tests every link it finds and lists each broken one with the page where it appears.'},
+    {q: 'What is a broken link checker?', a: 'It is a tool that requests every link on a page or a website and reports the ones that fail, for example links that return a 404 Not Found error or point to a domain that no longer exists.'},
+    {q: 'Is this broken link checker completely free?', a: 'Yes. There is no paid plan, no trial and no credit card. The tool is free to use, and its source code is free to reuse under the MIT License.'},
+    {q: 'Do I need to create an account?', a: 'No. There is no signup and no login: open the page, enter a URL and start the check.'},
+    {q: 'Do I need to install any software?', a: 'No. The checker runs in your web browser and our server fetches the pages for you. If you prefer, you can also host your own copy using the code on GitHub.'},
+    {q: 'Is this broken link checker open source?', a: 'Yes. The complete source code is available on <a href="{repo}">GitHub</a> under the MIT License.'},
+    {q: 'Can broken links affect SEO?', a: 'They can. Google doesn\'t index pages that return a 4xx error, so links to them lead search engine crawlers to dead ends, and visitors who click them leave disappointed. Fixing broken links, or redirecting removed pages with a 301 redirect, keeps your site easy to crawl and to use.'},
+    {q: 'What is the difference between a dead link and a broken link?', a: 'The two terms are mostly used as synonyms. “Dead link” usually means the target is gone for good (404 or 410 error, or an expired domain), while “broken link” covers any link that doesn\'t work, including server errors and mistyped URLs. For external links, this tool only reports dead links, to avoid false alarms from sites that block automated requests.'},
+    {q: 'How do I fix broken links on my website?', a: 'Open the page listed in the “Found on” column, find the link by its text, then either correct the URL, point it to a working page, or remove it. If a page of your own site was moved or deleted, add a 301 redirect from the old URL to the best replacement. Run the check again to confirm everything is fixed.'},
     {q: 'How many pages can it scan?', a: 'In “Whole site” mode the checker reads up to 100 pages of your website, starting from the URL you enter and following the internal links it finds. Every link on those pages is then checked, including links to pages beyond the 100th. In “This page only” mode, only the page you entered is read.'},
     {q: 'Which links are checked?', a: 'Every <code>&lt;a href&gt;</code> link that uses http or https. Links to <code>mailto:</code>, <code>tel:</code>, <code>javascript:</code> and in-page anchors (<code>#section</code>) are skipped, and the part after <code>#</code> is ignored. A <code>&lt;base&gt;</code> tag is respected when resolving relative links. With “Also check images”, the <code>src</code> of every <code>&lt;img&gt;</code> is checked too.'},
     {q: 'Which pages does the crawler follow?', a: 'Only pages on the same host as the page you entered (with or without <code>www.</code>). Links to files such as PDF, images, archives, CSS or JavaScript are checked but not opened as pages.'},
@@ -145,7 +154,7 @@ export const pages = [
 </section>
 <section>
 <h2>Data stored in your browser</h2>
-<p>The checker remembers the last URL you entered and your options (scope, external links, images) in your browser's local storage, so they are filled in on your next visit. This data never leaves your device. You can remove it by clearing this site's data in your browser.</p>
+<p>The checker remembers the last URL you entered and your options (scope, external links, images) in your browser's local storage, so they are filled in on your next visit. If you choose a language, or close the suggestion to view the site in your browser's language, that choice is stored there too. This data never leaves your device. You can remove it by clearing this site's data in your browser.</p>
 </section>
 <section>
 <h2>Hosting</h2>
