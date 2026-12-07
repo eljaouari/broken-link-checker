@@ -8,6 +8,9 @@ chown -R root:root /var/www/broken-links/public
 find /var/www/broken-links/public -type d -exec chmod 755 {} + ; find /var/www/broken-links/public -type f -exec chmod 644 {} +
 install -m 644 "$SRC/site.conf" /etc/nginx/snippets/blc-site.conf
 CERT=/etc/letsencrypt/live/$DOMAIN/fullchain.pem
+# Other names that redirect to $DOMAIN (their DNS must point here, without a proxy)
+ALIASES="checker.report www.checker.report"
+ALIAS_CERT=/etc/letsencrypt/live/checker.report/fullchain.pem
 
 if [ "${1:-}" = "--https" ] && [ ! -f "$CERT" ]; then
   command -v certbot >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq certbot >/dev/null
@@ -21,6 +24,17 @@ if [ -f "$CERT" ]; then
 else
   install -m 644 "$SRC/headers.conf" /etc/nginx/snippets/blc-headers.conf
   install -m 644 "$SRC/http.conf" /etc/nginx/sites-available/broken-links
+fi
+if [ "${1:-}" = "--https" ] && [ -f "$CERT" ] && [ ! -f "$ALIAS_CERT" ]; then
+  certbot certonly --webroot -w /var/www/letsencrypt --cert-name checker.report $(printf -- '-d %s ' $ALIASES) \
+    --agree-tos --register-unsafely-without-email --non-interactive --deploy-hook "systemctl reload nginx" \
+    || echo "No certificate for $ALIASES yet (check their DNS)"
+fi
+if [ -f "$CERT" ] && [ -f "$ALIAS_CERT" ]; then
+  install -m 644 "$SRC/redirect.conf" /etc/nginx/sites-available/broken-links-redirect
+  ln -sf /etc/nginx/sites-available/broken-links-redirect /etc/nginx/sites-enabled/broken-links-redirect
+else
+  rm -f /etc/nginx/sites-enabled/broken-links-redirect
 fi
 rm -f /etc/nginx/sites-enabled/default
 ln -sf /etc/nginx/sites-available/broken-links /etc/nginx/sites-enabled/broken-links
