@@ -4,7 +4,7 @@
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/__FONT__) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/__MONO__) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Arial tuned to DM Sans metrics: no layout shift when the web font arrives */
-@font-face{font-family:"DM Sans Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:107.69%;ascent-override:92.11%;descent-override:28.79%;line-gap-override:0%}
+@font-face{font-family:"DM Sans Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:105.69%;ascent-override:93.86%;descent-override:29.33%;line-gap-override:0%}
 :root{color-scheme:light dark;
   --font:"DM Sans","DM Sans Fallback",system-ui,sans-serif;
   --bg:light-dark(#fff,#0c0b1d);--card:light-dark(#f8f9fb,#15142c);--panel:light-dark(#fff,#15142c);
