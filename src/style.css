@@ -42,10 +42,10 @@ a{color:var(--blue)}
 .hero{text-align:center;padding:clamp(12px,3vw,32px) 0 0}
 /* homepage H1 on one line: it may be wider than the card (up to 1100px); --w / --W = its width in em, set by build.mjs */
 main:has(.hero){container-type:inline-size}
-.hero h1[style]{--hw:min(100cqi - 2 * max(5cqi,16px),1100px);width:var(--hw);margin-inline:calc((100% - var(--hw)) / 2);white-space:nowrap;font-size:min(72px,var(--hw) / var(--w))}
-@container (min-width:600px){.hero h1[style]{font-size:min(72px,var(--hw) / var(--W))}}
+.hero h1[style]{--hw:min(100cqi - 2 * clamp(8px,5cqi - 12px,72px),1100px);width:var(--hw);margin-inline:calc((100% - var(--hw)) / 2);white-space:nowrap;font-size:min(60px,var(--hw) / var(--w))}
+@container (min-width:600px){.hero h1[style]{font-size:min(60px,var(--hw) / var(--W))}}
 :lang(ar) .hero h1[style]{white-space:normal}
-.sug{display:flex;justify-content:center;align-items:center;gap:4px;margin:-4px auto 14px;font-size:15px}
+.sug{display:flex;justify-content:center;align-items:center;gap:4px;margin:24px auto 18px;font-size:15px}
 .sug a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--blueBg);color:var(--blue);font-weight:600;text-decoration:none}
 .sug a:hover{text-decoration:underline}
 .sug button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);font:20px/1 var(--font);cursor:pointer}
