@@ -3,6 +3,7 @@
 // CHROME can point to another Chrome/Chromium binary.
 // RESOLVE=203.0.113.10 makes Chrome and the HTTP checks reach that server for the BASE host name
 // (to test a server before its DNS record exists; use an http:// BASE in that case).
+// CHROME_MAP=203.0.113.10 only maps the host name inside Chrome (HTTPS keeps working).
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -35,7 +36,7 @@ ok(/<link rel="canonical" href="https:\/\/broken\.link\.checker\.report\/">/.tes
 /* ---------- Browser ---------- */
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blc-e2e-'));
 const args = ['--headless=new', '--remote-debugging-port=9334', `--user-data-dir=${profile}`, '--no-first-run'];
-if (RESOLVE) args.push(`--host-resolver-rules=MAP ${new URL(BASE).hostname} ${RESOLVE}`);
+if (RESOLVE || process.env.CHROME_MAP) args.push(`--host-resolver-rules=MAP ${new URL(BASE).hostname} ${RESOLVE || process.env.CHROME_MAP}`);
 if (BASE.startsWith('http:')) args.push('--disable-features=HttpsUpgrades,HttpsFirstModeV2,HttpsFirstModeV2ForEngagedSites,HttpsFirstBalancedModeAutoEnable');
 const chrome = spawn(CHROME, [...args, 'about:blank'], {stdio: 'ignore'});
 const exited = new Promise(r => chrome.on('exit', r));
