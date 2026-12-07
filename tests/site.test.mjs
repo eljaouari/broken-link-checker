@@ -76,7 +76,7 @@ for (const [p, html] of pages) {
       }
       if (node['@type'] === 'FAQPage') {
         ok(node.mainEntity.length > 0 && node.mainEntity.every(q => q.name && q.acceptedAnswer?.text && !/<|\{/.test(q.acceptedAnswer.text)), `${p}: FAQPage questions`);
-        const visible = (html.match(/<summary><h3>([^<]*)<\/h3>/g) || []).length;
+        const visible = (html.match(/<summary><h[23]>([^<]*)<\/h[23]>/g) || []).length;
         ok(visible === node.mainEntity.length, `${p}: FAQ JSON-LD matches visible questions (${visible}/${node.mainEntity.length})`);
       }
       if (node['@type'] === 'SoftwareSourceCode') ok(node.codeRepository?.startsWith('https://github.com/') && node.license, `${p}: SoftwareSourceCode`);

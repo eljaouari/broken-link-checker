@@ -1,7 +1,7 @@
 /* VOICE   simple and reassuring: one question, one button, one answer
    IDEA    the home page of an online tool: everything sits in the centre, nothing distracts
    COLOUR+TYPE white and greys with one colour, the brand indigo; DM Sans (self-hosted) */
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/__FONT__) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:optional;src:url(/assets/__FONT__) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Arial tuned to DM Sans metrics: no layout shift when the web font arrives */
 @font-face{font-family:"DM Sans Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:107.69%;ascent-override:92.11%;descent-override:28.79%;line-gap-override:0%}
 :root{color-scheme:light dark;
@@ -125,7 +125,7 @@ h1{font:700 clamp(38px,6.4vw,72px)/1.04 var(--font);letter-spacing:-.035em;color
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font:500 24px/1 var(--font);color:var(--act);flex:none}
 .faq details[open] summary::after{content:"–"}
-.faq summary h3{margin:0;font-size:17.5px}
+.faq summary :is(h2,h3){margin:0;font:700 17.5px/1.35 var(--font);letter-spacing:0}
 .faq details p{margin:0 0 16px}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0!important;list-style:none}
 .feat li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0;background:var(--card)}

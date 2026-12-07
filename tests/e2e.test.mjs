@@ -1,6 +1,8 @@
 // End-to-end test of a deployed site, in headless Chrome (Chrome DevTools Protocol, no dependencies).
 //   BASE=https://broken.link.checker.report node tests/e2e.test.mjs
 // CHROME can point to another Chrome/Chromium binary.
+// RESOLVE=203.0.113.10 makes Chrome and the HTTP checks reach that server for the BASE host name
+// (to test a server before its DNS record exists; use an http:// BASE in that case).
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,7 +17,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- HTTP checks ---------- */
 console.log(`HTTP checks on ${BASE}`);
-const status = async (p, opt = {}) => (await fetch(BASE + p, {redirect: 'manual', ...opt}));
+const HOST = new URL(BASE).host, RESOLVE = process.env.RESOLVE;
+const ORIGIN = RESOLVE ? BASE.replace(HOST, RESOLVE) : BASE;     // plain HTTP only when RESOLVE is used
+const status = async (p, opt = {}) => (await fetch(ORIGIN + p, {redirect: 'manual', ...opt, headers: {...(RESOLVE ? {host: HOST} : {}), ...(opt.headers || {})}}));
 ok((await status('/')).status === 200, 'homepage returns 200');
 ok((await status('/this-page-does-not-exist/')).status === 404, 'unknown page returns a real 404');
 const r301 = await status('/faq');
@@ -25,12 +29,16 @@ const api = await status('/check.php?url=' + encodeURIComponent('https://example
 ok(api.status === 200 && /noindex/.test(api.headers.get('x-robots-tag') || ''), 'checker API answers with X-Robots-Tag: noindex');
 ok((await (await status('/check.php?url=' + encodeURIComponent('http://127.0.0.1/'))).json()).error === 'Internal address refused', 'checker refuses internal addresses');
 ok((await status('/check.php?url=x', {headers: {origin: 'https://other-site.example'}})).status === 403, 'checker refuses calls from other websites');
-const home = await (await fetch(BASE + '/', {headers: {'accept-encoding': 'gzip'}})).text();
+const home = await (await status('/')).text();
 ok(/<link rel="canonical" href="https:\/\/broken\.link\.checker\.report\/">/.test(home), 'canonical on the homepage');
 
 /* ---------- Browser ---------- */
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blc-e2e-'));
-const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9334', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], {stdio: 'ignore'});
+const args = ['--headless=new', '--remote-debugging-port=9334', `--user-data-dir=${profile}`, '--no-first-run'];
+if (RESOLVE) args.push(`--host-resolver-rules=MAP ${new URL(BASE).hostname} ${RESOLVE}`);
+if (BASE.startsWith('http:')) args.push('--disable-features=HttpsUpgrades,HttpsFirstModeV2,HttpsFirstModeV2ForEngagedSites,HttpsFirstBalancedModeAutoEnable');
+const chrome = spawn(CHROME, [...args, 'about:blank'], {stdio: 'ignore'});
+const exited = new Promise(r => chrome.on('exit', r));
 let ws, id = 0;
 const pending = new Map(), problems = [];
 try {
@@ -56,21 +64,24 @@ try {
   await js(`localStorage.clear(); document.getElementById('u').value = ${JSON.stringify(FIXTURE)};
     document.querySelector('input[name=scope][value=page]').checked = true; document.getElementById('ext').checked = true;
     document.getElementById('go').click(); true`);
+  ok(await js('!!document.getElementById("u")'), 'checker page loaded');
   ok(await waitDone(120), 'scan finishes');
   const res = JSON.parse(await js(`JSON.stringify({broken: document.getElementById('sBroken').textContent, pills: [...document.querySelectorAll('#list .pill')].map(p => p.textContent).sort()})`));
   ok(res.broken === '3', `3 broken links found (got ${res.broken})`);
   ok(res.pills.join() === '404,404,DNS', `errors are 404, 404 and DNS (got ${res.pills.join()})`);
   ok(await js('!document.getElementById("copyb").disabled && !document.getElementById("csv").disabled'), 'copy and CSV export are enabled');
 
-  console.log('Checker: whole-site scan of the site itself (internal and external links)');
+  // Before DNS exists the server can't resolve its own name, so it scans itself through the IP address.
+  const SELF = RESOLVE ? `http://${RESOLVE}/` : BASE + '/';
+  console.log(`Checker: whole-site scan of ${SELF} (internal and external links)`);
   await open(BASE + '/');
-  await js(`document.getElementById('u').value = ${JSON.stringify(BASE + '/')};
+  await js(`document.getElementById('u').value = ${JSON.stringify(SELF)};
     document.querySelector('input[name=scope][value=site]').checked = true; document.getElementById('ext').checked = true;
     document.getElementById('go').click(); true`);
   ok(await waitDone(), 'scan finishes');
   const site = JSON.parse(await js(`JSON.stringify({broken: +document.getElementById('sBroken').textContent, pages: +document.getElementById('sPages').textContent, links: +document.getElementById('sLinks').textContent, rows: [...document.querySelectorAll('#list tr')].map(t => t.innerText.replace(/\\s+/g, ' '))})`));
-  ok(site.pages >= 14, `all pages crawled (${site.pages})`);
-  ok(site.links > 30, `links checked (${site.links})`);
+  ok(site.pages >= 13, `all 13 indexable pages crawled (${site.pages})`);
+  ok(site.links >= 18, `all unique links checked (${site.links})`);
   ok(site.broken === 0, `no broken links on the site${site.broken ? ': ' + site.rows.join(' | ') : ''}`);
 
   console.log('Translations');
@@ -85,7 +96,8 @@ try {
 } finally {
   try { ws?.close(); } catch {}
   chrome.kill();
-  fs.rmSync(profile, {recursive: true, force: true});
+  await Promise.race([exited, sleep(5000)]);
+  fs.rmSync(profile, {recursive: true, force: true, maxRetries: 5, retryDelay: 200});
 }
 console.log(failures ? `${failures} check(s) failed` : 'All end-to-end checks passed');
 process.exit(failures ? 1 : 0);

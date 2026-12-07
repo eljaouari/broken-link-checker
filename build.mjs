@@ -116,10 +116,10 @@ function header(L, current) {
   const links = [['/how-it-works/', n.howItWorks], ['/faq/', n.faq], ['/blog/', n.blog]];
   const langs = LANGS.map(l => `<li><a href="${l.path}" hreflang="${l.lang}" lang="${l.lang}"${l === L && current === L.path ? ' aria-current="page"' : ''}>${l.native}</a></li>`).join('');
   return `<header class="top">
-<a class="logo" href="${L.path}" aria-label="${esc(L.h1)}"><i>${I.logo}</i><b dir="ltr">broken.link<span>.checker</span></b></a>
+<a class="logo" href="${L.path}"><i>${I.logo}</i><b dir="ltr">broken.link<span>.checker</span></b></a>
 <nav class="tnav" aria-label="${esc(n.menu)}">
 ${links.map(([h, t]) => `<a href="${h}"${en}${cur(h)}>${esc(t)}</a>`).join('')}
-<details class="dd"><summary aria-label="${esc(n.language)}">${I.globe}<span>${L.lang.toUpperCase()}</span></summary><ul class="menu">${langs}</ul></details>
+<details class="dd"><summary aria-label="${esc(n.language)}: ${L.lang.toUpperCase()}">${I.globe}<span>${L.lang.toUpperCase()}</span></summary><ul class="menu">${langs}</ul></details>
 <details class="dd"><summary aria-label="${esc(n.menu)}">${I.help}</summary><ul class="menu">
 <li><a href="${L.path}"${cur(L.path)}>${esc(n.home)}</a></li>
 ${[...links, ['/about/', n.about], ['/privacy/', n.privacy]].map(([h, t]) => `<li><a href="${h}"${en}${cur(h)}>${esc(t)}</a></li>`).join('')}
@@ -194,8 +194,8 @@ function homeJsonld(L) {
   ]};
 }
 
-function faqHtml(list) {
-  return list.map(f => `<details><summary><h3>${esc(f.q)}</h3></summary><p>${fill(f.a)}</p></details>`).join('\n');
+function faqHtml(list, h = 'h3') {
+  return list.map(f => `<details><summary><${h}>${esc(f.q)}</${h}></summary><p>${fill(f.a)}</p></details>`).join('\n');
 }
 
 function home(L) {
@@ -257,7 +257,7 @@ ${footer(L, p)}
 /* ---------- build ---------- */
 LANGS.forEach(home);
 
-page({...faqPage, body: `<p>${fill(faqPage.intro)}</p><section class="faq">${faqHtml(faqPage.faq)}</section>`,
+page({...faqPage, body: `<p>${fill(faqPage.intro)}</p><section class="faq">${faqHtml(faqPage.faq, 'h2')}</section>`,
   jsonld: [{'@type': 'FAQPage', '@id': SITE + faqPage.path + '#faq', inLanguage: 'en', mainEntity: faqPage.faq.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: text(f.a)}}))}]});
 pages.forEach(p => page({...p, body: p.html}));
 
