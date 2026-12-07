@@ -8,7 +8,7 @@ export const faqPage = {
   h1: 'Broken Link Checker FAQ',
   intro: 'Answers about what the checker does, what it reports and its limits.',
   faq: [
-    {q: 'How do I check broken links on my website?', a: 'Enter your website address in the field at the top of the <a href="/">homepage</a> and click “Check Broken Links”. The tool reads your pages, follows your internal links (up to 100 pages), tests every link it finds and lists each broken one with the page where it appears.'},
+    {q: 'How do I check broken links on my website?', a: 'Enter your website address in the field at the top of the <a href="/">homepage</a> and click “Check broken links”. The tool reads your pages, follows your internal links (up to 100 pages), tests every link it finds and lists each broken one with the page where it appears.'},
     {q: 'What is a broken link checker?', a: 'It is a tool that requests every link on a page or a website and reports the ones that fail, for example links that return a 404 Not Found error or point to a domain that no longer exists.'},
     {q: 'Is this broken link checker completely free?', a: 'Yes. There is no paid plan, no trial and no credit card. The tool is free to use, and its source code is free to reuse under the MIT License.'},
     {q: 'Do I need to create an account?', a: 'No. There is no signup and no login: open the page, enter a URL and start the check.'},
@@ -43,7 +43,7 @@ export const pages = [
     description: 'What happens when you check a website for broken links: how pages are crawled, how each link is tested, what counts as broken, and the limits.',
     h1: 'How the Broken Link Checker Works',
     html: `
-<p>This page describes exactly what happens after you click “Check Broken Links”. Everything here comes from the <a href="{repo}">source code</a>, which you can read yourself.</p>
+<p>This page describes exactly what happens after you click “Check broken links”. Everything here comes from the <a href="{repo}">source code</a>, which you can read yourself.</p>
 <section>
 <h2>1. Reading the first page</h2>
 <p>Your browser asks our server to fetch the URL you entered. The server downloads the page (up to 3 MB, 10 seconds at most), follows up to 5 redirects, and sends the HTML back to your browser.</p>

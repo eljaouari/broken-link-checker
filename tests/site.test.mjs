@@ -118,7 +118,7 @@ for (const l of LANGS) {
   ok(/<h1 style="--w:[\d.]+;--W:[\d.]+">/.test(pages.get(l.path)), `${l.lang}: H1 width set (one line)`);
   ok(l.banner && l.nav.close, `${l.lang}: language suggestion text`);
   ok(l.js.pages.other && l.js.links.other, `${l.lang}: plural forms`);
-  if (l !== en) ok(!pages.get(l.path).includes('>Check Broken Links<'), `${l.lang}: CTA translated`);
+  if (l !== en) ok(!pages.get(l.path).includes('>Check broken links<'), `${l.lang}: CTA translated`);
 }
 
 // sitemap.xml and robots.txt

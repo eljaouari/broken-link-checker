@@ -17,7 +17,7 @@ export default {
     noscript: 'The checker needs JavaScript. Please enable it in your browser to check your links.'
   },
   js: {
-    check: 'Check Broken Links', checking: 'Checking…', reading: 'Reading the page…',
+    check: 'Check broken links', checking: 'Checking…', reading: 'Reading the page…',
     checkingN: 'Checking · {done} / {all}', crawling: 'Crawling · {pages} · {links} found',
     pages: {one: '{n} page', other: '{n} pages'}, links: {one: '{n} link', other: '{n} links'},
     invalidUrl: 'Enter a valid URL, for example example.com', copied: 'Copied to clipboard',
