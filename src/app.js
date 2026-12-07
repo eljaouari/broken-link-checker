@@ -6,8 +6,12 @@ document.addEventListener('click', e => {
   document.querySelectorAll('details.dd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
 });
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  document.querySelectorAll('details.dd[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); });
+  const open = document.querySelector('details.dd[open]');
+  if (!open) return;
+  const items = [...open.querySelectorAll('.menu a')], i = items.indexOf(document.activeElement);
+  if (e.key === 'Escape') { open.open = false; open.querySelector('summary').focus(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
 });
 
 /* ---------- Checker (only on pages that include the tool) ---------- */
@@ -250,4 +254,5 @@ $('#stop').addEventListener('click', () => ctrl && ctrl.abort());
 $('#copyb').addEventListener('click', () => copy(copyText()));
 $('#csv').addEventListener('click', exportCsv);
 $('#more').hidden = false;
+if (!input.value) input.focus();
 }

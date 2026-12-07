@@ -44,6 +44,9 @@ fs.copyFileSync(path.join(ROOT, 'server/check.php'), path.join(DIST, 'check.php'
 const fontBuf = fs.readFileSync(path.join(ROOT, 'src/static/assets/dm-sans-latin.woff2'));
 const FONT = `dm-sans-latin.${hash(fontBuf)}.woff2`;
 write('assets/' + FONT, fontBuf);
+const monoBuf = fs.readFileSync(path.join(ROOT, 'src/static/assets/jetbrains-mono-latin.woff2'));
+const MONO = `jetbrains-mono-latin.${hash(monoBuf)}.woff2`;
+write('assets/' + MONO, monoBuf);
 
 let js = fs.readFileSync(path.join(ROOT, 'src/app.js'), 'utf8');
 try {
@@ -54,13 +57,13 @@ const APP = `app.${hash(js)}.js`;
 write('assets/' + APP, js);
 
 const css = fs.readFileSync(path.join(ROOT, 'src/style.css'), 'utf8')
-  .replace('__FONT__', FONT)
+  .replace('__FONT__', FONT).replace('__MONO__', MONO)
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};,])\s*/g, '$1').replace(/;}/g, '}');
 
 /* ---------- icons ---------- */
 const I = {
   logo: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
-  help: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  help: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.8c0 1.7-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
   globe: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5c-2.6-2.8-3.8-6-3.8-9.5S9.4 5.3 12 2.5"/></svg>',
   check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
@@ -111,23 +114,25 @@ ${p.jsonld ? `<script type="application/ld+json">${json(p.jsonld)}</script>` : '
 }
 
 function header(L, current) {
+  // Original design: logo + one "?" button whose menu holds the useful links (now real links) and the languages.
   const n = L.nav, en = L.lang !== 'en' ? ' hreflang="en"' : '';
   const cur = p => p === current ? ' aria-current="page"' : '';
-  const links = [['/how-it-works/', n.howItWorks], ['/faq/', n.faq], ['/blog/', n.blog]];
-  const langs = LANGS.map(l => `<li><a href="${l.path}" hreflang="${l.lang}" lang="${l.lang}"${l === L && current === L.path ? ' aria-current="page"' : ''}>${l.native}</a></li>`).join('');
+  const own = [['/faq/', n.faq], ['/how-it-works/', n.howItWorks], ['/blog/', n.blog], ['/about/', n.about], ['/privacy/', n.privacy]];
+  const langs = LANGS.map(l => `<a href="${l.path}" hreflang="${l.lang}" lang="${l.lang}"${l === L && current === L.path ? ' aria-current="page"' : ''}>${l.native}</a>`).join('');
   return `<header class="top">
-<a class="logo" href="${L.path}"><i>${I.logo}</i><b dir="ltr">broken.link<span>.checker</span></b></a>
-<nav class="tnav" aria-label="${esc(n.menu)}">
-${links.map(([h, t]) => `<a href="${h}"${en}${cur(h)}>${esc(t)}</a>`).join('')}
-<details class="dd"><summary aria-label="${esc(n.language)}: ${L.lang.toUpperCase()}">${I.globe}<span>${L.lang.toUpperCase()}</span></summary><ul class="menu">${langs}</ul></details>
-<details class="dd"><summary aria-label="${esc(n.menu)}">${I.help}</summary><ul class="menu">
-<li><a href="${L.path}"${cur(L.path)}>${esc(n.home)}</a></li>
-${[...links, ['/about/', n.about], ['/privacy/', n.privacy]].map(([h, t]) => `<li><a href="${h}"${en}${cur(h)}>${esc(t)}</a></li>`).join('')}
-<li><hr></li>
-<li><a href="${LINKS.repo}">${esc(n.sourceCode)}</a></li>
-<li><a href="${LINKS.issues}">${esc(n.bugs)}</a></li>
-</ul></details>
+<a class="logo" href="${L.path}"><i>${I.logo}</i><b dir="ltr">broken<span>.links</span></b></a>
+<details class="mw dd"><summary class="ico" aria-label="${esc(n.help)}">${I.help}</summary>
+<nav class="menu" aria-label="${esc(n.help)}">
+${own.map(([h, t]) => `<a href="${h}"${en}${cur(h)}>${esc(t)}</a>`).join('')}
+<hr>
+<a href="${LINKS.issues}">${esc(n.feedback)}</a>
+<a href="${LINKS.repo}">${esc(n.sourceCode)}</a>
+<hr>
+<div class="langs" role="group" aria-label="${esc(n.language)}">${langs}</div>
+<hr>
+<small><bdi>© broken.links ${YEAR}</bdi></small>
 </nav>
+</details>
 </header>`;
 }
 

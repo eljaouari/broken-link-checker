@@ -62,4 +62,4 @@ Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md
 
 ## License
 
-Code: [MIT](LICENSE). The bundled DM Sans font is © The DM Sans Project Authors, under the [SIL Open Font License 1.1](src/static/assets/OFL.txt).
+Code: [MIT](LICENSE). The bundled fonts, DM Sans (© The DM Sans Project Authors) and JetBrains Mono (© The JetBrains Mono Project Authors), are under the [SIL Open Font License 1.1](src/static/assets/OFL.txt).
