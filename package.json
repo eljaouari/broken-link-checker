@@ -1,0 +1,19 @@
+{
+  "name": "broken-link-checker",
+  "version": "1.0.0",
+  "description": "Free, open-source broken link checker: check broken links on your website. No signup, no installation.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "homepage": "https://broken.link.checker.report/",
+  "repository": {"type": "git", "url": "https://github.com/eljaouari/broken-link-checker.git"},
+  "bugs": {"url": "https://github.com/eljaouari/broken-link-checker/issues"},
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node tests/site.test.mjs",
+    "test:live": "node tests/e2e.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
