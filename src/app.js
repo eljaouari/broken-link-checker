@@ -53,6 +53,7 @@ const SKIP = /\.(pdf|jpe?g|png|gif|svg|webp|avif|ico|bmp|zip|rar|7z|gz|tar|mp4|m
 const BLOCKED = [401, 403, 429, 999];
 // The only proof an external link is dead: the page doesn't exist (anymore), or the domain is gone.
 const DEAD = [404, 410];
+const RETRY_DELAY = 2000;     // ms before checking a failed link a second time
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -125,6 +126,8 @@ function extract(html, base, opt) {
     if (!raw || /^(#|mailto:|tel:|sms:|javascript:|data:|about:)/i.test(raw)) return;
     let u; try { u = new URL(raw, root); } catch (e) { return; }
     if (!/^https?:$/.test(u.protocol)) return;
+    // Cloudflare's own paths, e.g. /cdn-cgi/l/email-protection: an e-mail address its script turns into a mailto: link.
+    if (u.pathname.startsWith('/cdn-cgi/')) return;
     u.hash = '';
     const isExt = !sameHost(u.href, base);
     if (isExt && !opt.external) return;
@@ -206,7 +209,11 @@ async function start() {
   const check = async () => {
     while (j < todo.length && !sig.aborted) {
       const it = todo[j++]; let r;
-      try { r = await api(it.url, '', sig); }
+      try {
+        r = await api(it.url, '', sig);
+        // A link is reported only if it fails twice: a second try, a moment later, rules out passing errors.
+        if (isBroken({...r, ext: it.ext, status: r.status | 0})) { await sleep(RETRY_DELAY); r = await api(it.url, '', sig); }
+      }
       catch (e) { if (e.name === 'AbortError') return; r = {status: 0, error: 'Checker service unavailable'}; }
       settle(it, r);
     }

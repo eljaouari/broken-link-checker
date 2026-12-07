@@ -67,11 +67,16 @@ function target(string $url): array {
     $port = (int)($p['port'] ?? ($scheme === 'https' ? 443 : 80));
     if (!in_array($port, [80, 443, 8080, 8443], true)) throw new RuntimeException('Port not allowed');
 
+    $ips = [];
     if (filter_var($host, FILTER_VALIDATE_IP)) {
         $ips = [$host];
     } else {
-        $ips = gethostbynamel($host) ?: [];
-        if (!$ips) foreach (@dns_get_record($host, DNS_AAAA) ?: [] as $r) if (!empty($r['ipv6'])) $ips[] = $r['ipv6'];
+        // DNS lookups sometimes fail for a moment: try again before calling a domain unknown.
+        for ($try = 0; $try < 2 && !$ips; $try++) {
+            if ($try) usleep(700000);
+            $ips = gethostbynamel($host) ?: [];
+            if (!$ips) foreach (@dns_get_record($host, DNS_AAAA) ?: [] as $r) if (!empty($r['ipv6'])) $ips[] = $r['ipv6'];
+        }
     }
     if (!$ips) throw new RuntimeException('Domain not found');
     foreach ($ips as $ip) {
