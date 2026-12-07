@@ -9,7 +9,7 @@ export default {
   banner: 'View this site in English',
   ui: {
     skip: 'Skip to the checker', cardTitle: 'Check broken links on your website', inputLabel: 'URL of the website or page to check',
-    options: 'Check options', scopeSite: 'Whole site (up to 100 pages)', scopePage: 'This page only',
+    options: 'Check options', scopeSite: 'Whole site (up to 200 pages)', scopePage: 'This page only',
     ext: 'Include external links', img: 'Also check images', stop: 'Stop', results: 'Results',
     statBroken: 'Broken links', statPages: 'Pages scanned', statLinks: 'Links checked',
     intro: 'These links are unreachable or return an error. Go to the pages where they appear to fix them.',
@@ -32,5 +32,5 @@ export default {
     csv: ['Referring page', 'Page title', 'Anchor text', 'Context', 'Broken link', 'Code', 'Reason', 'Occurrences on page']
   },
   nav: {home: 'Home', howItWorks: 'How it works', faq: 'FAQ', blog: 'Blog', about: 'About', privacy: 'Privacy policy', help: 'Help and useful links', feedback: 'Send feedback', github: 'GitHub', sourceCode: 'Source code on GitHub', license: 'MIT License', contribute: 'Contribute', bugs: 'Report a bug', menu: 'Menu', language: 'Language', en: '', close: 'Close'},
-  features: ['Scan a whole website (up to 100 pages) or a single page', 'Check internal and external links', 'Optionally check images', 'Show the page and link text of every broken link', 'Follow redirects (up to 5)', 'Ignore bot-blocking responses (401, 403, 429, 999) on external links', 'Copy the report or export it as CSV']
+  features: ['Scan a whole website (up to 200 pages) or a single page', 'Check internal and external links', 'Optionally check images', 'Show the page and link text of every broken link', 'Follow redirects (up to 5)', 'Ignore bot-blocking responses (401, 403, 429, 999) on external links', 'Copy the report or export it as CSV']
 };

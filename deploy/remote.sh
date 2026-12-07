@@ -7,6 +7,12 @@ install -d /var/www/letsencrypt /var/www/broken-links/public
 chown -R root:root /var/www/broken-links/public
 find /var/www/broken-links/public -type d -exec chmod 755 {} + ; find /var/www/broken-links/public -type f -exec chmod 644 {} +
 install -m 644 "$SRC/site.conf" /etc/nginx/snippets/blc-site.conf
+# DNS settings used by check.php (see deploy/resolved/blc-dns.conf)
+if [ -f "$SRC/blc-dns.conf" ] && ! cmp -s "$SRC/blc-dns.conf" /etc/systemd/resolved.conf.d/blc-dns.conf; then
+  install -d /etc/systemd/resolved.conf.d
+  install -m 644 "$SRC/blc-dns.conf" /etc/systemd/resolved.conf.d/blc-dns.conf
+  systemctl restart systemd-resolved
+fi
 CERT=/etc/letsencrypt/live/$DOMAIN/fullchain.pem
 # Other names that redirect to $DOMAIN (their DNS must point here, without a proxy)
 ALIASES="checker.report www.checker.report"

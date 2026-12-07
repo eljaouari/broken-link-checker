@@ -8,7 +8,7 @@ export const faqPage = {
   h1: 'Broken Link Checker FAQ',
   intro: 'Answers about what the checker does, what it reports and its limits.',
   faq: [
-    {q: 'How do I check broken links on my website?', a: 'Enter your website address in the field at the top of the <a href="/">homepage</a> and click “Check broken links”. The tool reads your pages, follows your internal links (up to 100 pages), tests every link it finds and lists each broken one with the page where it appears.'},
+    {q: 'How do I check broken links on my website?', a: 'Enter your website address in the field at the top of the <a href="/">homepage</a> and click “Check broken links”. The tool reads your pages, follows your internal links (up to 200 pages), tests every link it finds and lists each broken one with the page where it appears.'},
     {q: 'What is a broken link checker?', a: 'It is a tool that requests every link on a page or a website and reports the ones that fail, for example links that return a 404 Not Found error or point to a domain that no longer exists.'},
     {q: 'Is this broken link checker completely free?', a: 'Yes. There is no paid plan, no trial and no credit card. The tool is free to use, and its source code is free to reuse under the MIT License.'},
     {q: 'Do I need to create an account?', a: 'No. There is no signup and no login: open the page, enter a URL and start the check.'},
@@ -17,7 +17,7 @@ export const faqPage = {
     {q: 'Can broken links affect SEO?', a: 'They can. Google doesn\'t index pages that return a 4xx error, so links to them lead search engine crawlers to dead ends, and visitors who click them leave disappointed. Fixing broken links, or redirecting removed pages with a 301 redirect, keeps your site easy to crawl and to use.'},
     {q: 'What is the difference between a dead link and a broken link?', a: 'The two terms are mostly used as synonyms. “Dead link” usually means the target is gone for good (404 or 410 error, or an expired domain), while “broken link” covers any link that doesn\'t work, including server errors and mistyped URLs. For external links, this tool only reports dead links, to avoid false alarms from sites that block automated requests.'},
     {q: 'How do I fix broken links on my website?', a: 'Open the page listed in the “Found on” column, find the link by its text, then either correct the URL, point it to a working page, or remove it. If a page of your own site was moved or deleted, add a 301 redirect from the old URL to the best replacement. Run the check again to confirm everything is fixed.'},
-    {q: 'How many pages can it scan?', a: 'In “Whole site” mode the checker reads up to 100 pages of your website, starting from the URL you enter and following the internal links it finds. Every link on those pages is then checked, including links to pages beyond the 100th. In “This page only” mode, only the page you entered is read.'},
+    {q: 'How many pages can it scan?', a: 'In “Whole site” mode the checker reads up to 200 pages of your website, starting from the URL you enter and following the internal links it finds. Every link on those pages is then checked, including links to pages beyond the 100th. In “This page only” mode, only the page you entered is read.'},
     {q: 'Which links are checked?', a: 'Every <code>&lt;a href&gt;</code> link that uses http or https. Links to <code>mailto:</code>, <code>tel:</code>, <code>javascript:</code> in-page anchors (<code>#section</code>) and Cloudflare\'s own <code>/cdn-cgi/</code> addresses (such as its e-mail protection links) are skipped, and the part after <code>#</code> is ignored. A <code>&lt;base&gt;</code> tag is respected when resolving relative links. With “Also check images”, the <code>src</code> of every <code>&lt;img&gt;</code> is checked too.'},
     {q: 'Which pages does the crawler follow?', a: 'Only pages on the same host as the page you entered (with or without <code>www.</code>). Links to files such as PDF, images, archives, CSS or JavaScript are checked but not opened as pages.'},
     {q: 'What counts as a broken link?', a: 'For links to your own site: any 4xx or 5xx error, except 401, 403, 429 and 999, plus domains that don\'t exist. For external links: only 404 Not Found, 410 Gone and domains that don\'t exist. External sites often answer automated requests with other errors even though the page works in a browser, so those are not reported, to avoid false alarms. A link that fails is checked a second time, two seconds later, and reported only if it fails again.'},
@@ -27,7 +27,7 @@ export const faqPage = {
     {q: 'Does it find links added by JavaScript?', a: 'No. The checker reads the HTML your server sends, like a search engine\'s first pass, and doesn\'t run the page\'s scripts. Links that only appear after JavaScript runs are not found.'},
     {q: 'Can it check pages behind a login?', a: 'No. It can only read pages that are publicly accessible without a password or cookie.'},
     {q: 'How long can a check take?', a: 'Each request waits at most 10 seconds, and six requests run at the same time. The total time depends on the number of links and on how fast the checked sites respond. You can stop the scan at any time and keep the partial results.'},
-    {q: 'Is there a usage limit?', a: 'To protect the service, each visitor can send up to 1,500 requests per minute to the checker, which is more than a normal scan needs. Pages larger than 3 MB are only read up to that size.'},
+    {q: 'Is there a usage limit?', a: 'To protect the service, each visitor can send up to 3,000 requests per minute to the checker, which is more than a normal scan needs. Pages larger than 3 MB are only read up to that size.'},
     {q: 'Can I export the results?', a: 'Yes. “Copy” puts the list on your clipboard, grouped by page. “Export CSV” downloads a file with the referring page, its title, the link text, the surrounding sentence, the broken URL, the status code, the reason and the number of occurrences.'},
     {q: 'What do the error codes mean?', a: '<b>404</b>: the page doesn\'t exist. <b>410</b>: the page was removed on purpose. <b>500</b>, <b>502</b>, <b>503</b>, <b>504</b>: the server failed or is unavailable. <b>DNS</b>: the domain name doesn\'t exist (anymore).'},
     {q: 'Does the checker respect robots.txt?', a: 'No. It is not a search engine: it only requests the pages and links you ask it to check, once per scan, from our server.'},
@@ -54,7 +54,7 @@ export const pages = [
 </section>
 <section>
 <h2>3. Crawling the site</h2>
-<p>In “Whole site” mode, links to other pages of the same host (with or without <code>www.</code>) are added to the queue, up to 100 pages in total. Links to files (PDF, images, archives, CSS, JavaScript…) are checked but not read as pages. Six pages are fetched at the same time.</p>
+<p>In “Whole site” mode, links to other pages of the same host (with or without <code>www.</code>) are added to the queue, up to 200 pages in total. Links to files (PDF, images, archives, CSS, JavaScript…) are checked but not read as pages. Six pages are fetched at the same time.</p>
 </section>
 <section>
 <h2>4. Checking each link</h2>
@@ -82,10 +82,10 @@ export const pages = [
 <section>
 <h2>Limits and safeguards</h2>
 <ul>
-<li>Up to 100 pages per scan, 10 seconds per request, 3 MB per page, 5 redirects per link.</li>
+<li>Up to 200 pages per scan, 10 seconds per request, 3 MB per page, 5 redirects per link.</li>
 <li>Only http and https on ports 80, 443, 8080 and 8443.</li>
 <li>Private and internal network addresses are refused, at every redirect.</li>
-<li>Requests from other websites are blocked, and each visitor is limited to 1,500 requests per minute.</li>
+<li>Requests from other websites are blocked, and each visitor is limited to 3,000 requests per minute.</li>
 <li>Links added by JavaScript and pages behind a login can't be checked.</li>
 </ul>
 <p><a class="cta" href="/">Check your website now</a></p>
@@ -140,6 +140,7 @@ export const pages = [
 <section>
 <h2>The URLs you check</h2>
 <p>To check a website, your browser sends each page and link URL to our checking service (<code>/check.php</code>). The service fetches that URL from our server and returns its status code and, for pages being scanned, its HTML. The websites you check therefore see a request coming from our server, not from you.</p>
+<p>To find the server of each website, our server looks up its domain name with DNS resolvers: those of our hosting provider and the public resolvers of Cloudflare (1.1.1.1) and Quad9 (9.9.9.9). They receive the domain names only, not the full URLs.</p>
 <p>The checking service does not save the URLs it receives or the results. Requests to it are not written to the web server's access log. If a technical error occurs, the server's error log may record the failing request, including the URL being checked.</p>
 <p>The report is built in your browser. It is not stored on our server and disappears when you close or reload the page.</p>
 </section>
@@ -178,7 +179,7 @@ export const posts = [
 <p>Broken links frustrate visitors and leave search engine crawlers at dead ends. The good news is that fixing them is mostly a matter of method. Here is a simple process that works for a blog, a shop or a company website.</p>
 <section>
 <h2>1. Scan your whole site</h2>
-<p>Enter your homepage in the <a href="/">free broken link checker</a>, keep “Whole site” selected and leave “Include external links” on. The tool follows your internal links, up to 100 pages, and tests every link it finds. If your site is larger, run additional scans starting from important section pages, such as your blog index or category pages.</p>
+<p>Enter your homepage in the <a href="/">free broken link checker</a>, keep “Whole site” selected and leave “Include external links” on. The tool follows your internal links, up to 200 pages, and tests every link it finds. If your site is larger, run additional scans starting from important section pages, such as your blog index or category pages.</p>
 </section>
 <section>
 <h2>2. Export the results</h2>

@@ -11,4 +11,5 @@ cd "$(dirname "$0")/.."
 npm test
 rsync -az --delete -e "$SSH" dist/ "$HOST:/var/www/broken-links/public/"
 rsync -az -e "$SSH" deploy/nginx/ "$HOST:/tmp/blc-nginx/"
+rsync -az -e "$SSH" deploy/resolved/blc-dns.conf "$HOST:/tmp/blc-nginx/"
 $SSH "$HOST" 'bash -s' -- "${1:-}" < deploy/remote.sh

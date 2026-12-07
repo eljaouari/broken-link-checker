@@ -47,7 +47,7 @@ const L = JSON.parse(document.getElementById('i18n').textContent);
 })();
 const API = '/check.php';     // server script that fetches pages and links
 const CONCURRENCY = 6;        // parallel requests
-const MAX_PAGES = 100;        // max pages crawled in “Whole site” mode
+const MAX_PAGES = 200;        // max pages crawled in “Whole site” mode
 const SKIP = /\.(pdf|jpe?g|png|gif|svg|webp|avif|ico|bmp|zip|rar|7z|gz|tar|mp4|mp3|webm|mov|avi|wav|ogg|css|js|json|xml|txt|rss|docx?|xlsx?|pptx?|odt|csv|woff2?|ttf|eot|exe|dmg|apk)$/i;
 // Codes often sent to bots even though the page exists: never counted as broken.
 const BLOCKED = [401, 403, 429, 999];
@@ -100,8 +100,12 @@ const sleep = ms => new Promise(res => setTimeout(res, ms));
 
 async function api(url, mode, signal) {
   const p = new URLSearchParams({url}); if (mode) p.set('mode', mode);
-  const r = await fetch(API + '?' + p, {signal, cache: 'no-store'});
-  return r.json();
+  for (let i = 0; ; i++) {
+    const r = await fetch(API + '?' + p, {signal, cache: 'no-store'});
+    // Over the per-minute limit: wait and try again rather than skip the link.
+    if (r.status === 429 && i < 12) { await sleep(5000); continue; }
+    return r.json();
+  }
 }
 
 // The sentence around the link, like SEO tools show: “… text [anchor] text …”

@@ -8,7 +8,7 @@ Available in English, Español, Français, Deutsch, Português and العربي�
 
 ## Features
 
-- Scan a whole website (up to 100 pages, following internal links) or a single page
+- Scan a whole website (up to 200 pages, following internal links) or a single page
 - Check internal and external links, and optionally images
 - See every broken link with its link text and the page where it appears
 - Follows redirects (up to 5)
@@ -26,7 +26,7 @@ Available in English, Español, Français, Deutsch, Português and العربي�
 | `server/check.php` | Small PHP service that fetches a URL from the server and returns its status (and, for pages being scanned, the HTML) |
 | `build.mjs` | Static site generator: prerenders every page (6 languages, FAQ, blog…), sitemap, robots.txt, JSON-LD |
 
-The PHP service only accepts `http`/`https` on ports 80, 443, 8080 and 8443, refuses private and internal addresses at every redirect, blocks calls from other websites and limits each visitor to 1,500 requests per minute.
+The PHP service only accepts `http`/`https` on ports 80, 443, 8080 and 8443, refuses private and internal addresses at every redirect, blocks calls from other websites and limits each visitor to 3,000 requests per minute.
 
 ## Run your own copy
 

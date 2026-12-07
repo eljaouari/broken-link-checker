@@ -8,7 +8,7 @@ export default {
   banner: 'Voir ce site en français',
   ui: {
     skip: 'Aller au vérificateur', cardTitle: 'Vérifiez les liens cassés de votre site', inputLabel: 'URL du site ou de la page à vérifier',
-    options: 'Options de vérification', scopeSite: 'Tout le site (jusqu’à 100 pages)', scopePage: 'Cette page seulement',
+    options: 'Options de vérification', scopeSite: 'Tout le site (jusqu’à 200 pages)', scopePage: 'Cette page seulement',
     ext: 'Inclure les liens externes', img: 'Vérifier aussi les images', stop: 'Arrêter', results: 'Résultats',
     statBroken: 'Liens cassés', statPages: 'Pages analysées', statLinks: 'Liens vérifiés',
     intro: 'Ces liens sont inaccessibles ou renvoient une erreur. Allez sur les pages où ils apparaissent pour les corriger.',
@@ -31,5 +31,5 @@ export default {
     csv: ['Page source', 'Titre de la page', 'Texte du lien', 'Contexte', 'Lien cassé', 'Code', 'Motif', 'Occurrences sur la page']
   },
   nav: {home: 'Accueil', howItWorks: 'Fonctionnement', faq: 'FAQ', blog: 'Blog', about: 'À propos', privacy: 'Politique de confidentialité', help: 'Aide et liens utiles', feedback: 'Envoyer un avis', github: 'GitHub', sourceCode: 'Code source sur GitHub', license: 'Licence MIT', contribute: 'Contribuer', bugs: 'Signaler un bug', menu: 'Menu', language: 'Langue', en: ' (en anglais)', close: 'Fermer'},
-  features: ['Analyse d’un site entier (jusqu’à 100 pages) ou d’une seule page', 'Vérification des liens internes et externes', 'Vérification des images en option', 'Page et texte de chaque lien cassé', 'Suivi des redirections (jusqu’à 5)', 'Réponses anti-robots (401, 403, 429, 999) ignorées pour les liens externes', 'Copie du rapport ou export CSV']
+  features: ['Analyse d’un site entier (jusqu’à 200 pages) ou d’une seule page', 'Vérification des liens internes et externes', 'Vérification des images en option', 'Page et texte de chaque lien cassé', 'Suivi des redirections (jusqu’à 5)', 'Réponses anti-robots (401, 403, 429, 999) ignorées pour les liens externes', 'Copie du rapport ou export CSV']
 };

@@ -18,7 +18,7 @@ declare(strict_types=1);
 const TIMEOUT        = 10;          // seconds per request
 const MAX_REDIRECTS  = 5;
 const MAX_PAGE_BYTES = 3000000;     // max size of a scanned page
-const RATE_PER_MIN   = 1500;        // requests per minute per visitor
+const RATE_PER_MIN   = 3000;        // requests per minute per visitor
 const USER_AGENT     = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
 header('Content-Type: application/json; charset=utf-8');

@@ -8,7 +8,7 @@ export default {
   banner: 'Ver este site em português',
   ui: {
     skip: 'Ir para o verificador', cardTitle: 'Verifique os links quebrados do seu site', inputLabel: 'URL do site ou da página que você quer verificar',
-    options: 'Opções de verificação', scopeSite: 'Site inteiro (até 100 páginas)', scopePage: 'Somente esta página',
+    options: 'Opções de verificação', scopeSite: 'Site inteiro (até 200 páginas)', scopePage: 'Somente esta página',
     ext: 'Incluir links externos', img: 'Verificar também as imagens', stop: 'Parar', results: 'Resultados',
     statBroken: 'Links quebrados', statPages: 'Páginas analisadas', statLinks: 'Links verificados',
     intro: 'Estes links estão inacessíveis ou retornam um erro. Acesse as páginas onde eles aparecem para corrigi-los.',
@@ -31,5 +31,5 @@ export default {
     csv: ['Página de origem', 'Título da página', 'Texto do link', 'Contexto', 'Link quebrado', 'Código', 'Motivo', 'Ocorrências na página']
   },
   nav: {home: 'Início', howItWorks: 'Como funciona', faq: 'Perguntas frequentes', blog: 'Blog', about: 'Sobre', privacy: 'Política de privacidade', help: 'Ajuda e links úteis', feedback: 'Enviar feedback', github: 'GitHub', sourceCode: 'Código-fonte no GitHub', license: 'Licença MIT', contribute: 'Contribuir', bugs: 'Relatar um bug', menu: 'Menu', language: 'Idioma', en: ' (em inglês)', close: 'Fechar'},
-  features: ['Analisa um site inteiro (até 100 páginas) ou uma única página', 'Verifica links internos e externos', 'Verificação opcional de imagens', 'Mostra a página e o texto de cada link quebrado', 'Segue redirecionamentos (até 5)', 'Ignora respostas antibots (401, 403, 429, 999) em links externos', 'Copia o relatório ou exporta em CSV']
+  features: ['Analisa um site inteiro (até 200 páginas) ou uma única página', 'Verifica links internos e externos', 'Verificação opcional de imagens', 'Mostra a página e o texto de cada link quebrado', 'Segue redirecionamentos (até 5)', 'Ignora respostas antibots (401, 403, 429, 999) em links externos', 'Copia o relatório ou exporta em CSV']
 };

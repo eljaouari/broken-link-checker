@@ -8,7 +8,7 @@ export default {
   banner: 'Ver este sitio en español',
   ui: {
     skip: 'Ir al comprobador', cardTitle: 'Comprueba los enlaces rotos de tu web', inputLabel: 'URL del sitio o de la página que quieres comprobar',
-    options: 'Opciones de comprobación', scopeSite: 'Todo el sitio (hasta 100 páginas)', scopePage: 'Solo esta página',
+    options: 'Opciones de comprobación', scopeSite: 'Todo el sitio (hasta 200 páginas)', scopePage: 'Solo esta página',
     ext: 'Incluir enlaces externos', img: 'Comprobar también las imágenes', stop: 'Detener', results: 'Resultados',
     statBroken: 'Enlaces rotos', statPages: 'Páginas analizadas', statLinks: 'Enlaces comprobados',
     intro: 'Estos enlaces no responden o devuelven un error. Ve a las páginas donde aparecen para corregirlos.',
@@ -31,5 +31,5 @@ export default {
     csv: ['Página de origen', 'Título de la página', 'Texto del enlace', 'Contexto', 'Enlace roto', 'Código', 'Motivo', 'Apariciones en la página']
   },
   nav: {home: 'Inicio', howItWorks: 'Cómo funciona', faq: 'Preguntas frecuentes', blog: 'Blog', about: 'Acerca de', privacy: 'Política de privacidad', help: 'Ayuda y enlaces útiles', feedback: 'Enviar comentarios', github: 'GitHub', sourceCode: 'Código fuente en GitHub', license: 'Licencia MIT', contribute: 'Contribuir', bugs: 'Informar de un error', menu: 'Menú', language: 'Idioma', en: ' (en inglés)', close: 'Cerrar'},
-  features: ['Analiza un sitio completo (hasta 100 páginas) o una sola página', 'Comprueba enlaces internos y externos', 'Comprobación opcional de imágenes', 'Muestra la página y el texto de cada enlace roto', 'Sigue las redirecciones (hasta 5)', 'Ignora las respuestas antibots (401, 403, 429, 999) en enlaces externos', 'Copia el informe o expórtalo en CSV']
+  features: ['Analiza un sitio completo (hasta 200 páginas) o una sola página', 'Comprueba enlaces internos y externos', 'Comprobación opcional de imágenes', 'Muestra la página y el texto de cada enlace roto', 'Sigue las redirecciones (hasta 5)', 'Ignora las respuestas antibots (401, 403, 429, 999) en enlaces externos', 'Copia el informe o expórtalo en CSV']
 };

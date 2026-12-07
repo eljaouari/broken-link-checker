@@ -8,7 +8,7 @@ export default {
   banner: 'Diese Website auf Deutsch ansehen',
   ui: {
     skip: 'Zum Link-Checker springen', cardTitle: 'Prüfen Sie Ihre Website auf defekte Links', inputLabel: 'URL der Website oder Seite, die geprüft werden soll',
-    options: 'Prüfoptionen', scopeSite: 'Ganze Website (bis zu 100 Seiten)', scopePage: 'Nur diese Seite',
+    options: 'Prüfoptionen', scopeSite: 'Ganze Website (bis zu 200 Seiten)', scopePage: 'Nur diese Seite',
     ext: 'Externe Links einbeziehen', img: 'Auch Bilder prüfen', stop: 'Stopp', results: 'Ergebnisse',
     statBroken: 'Defekte Links', statPages: 'Gescannte Seiten', statLinks: 'Geprüfte Links',
     intro: 'Diese Links sind nicht erreichbar oder liefern einen Fehler. Öffnen Sie die Seiten, auf denen sie vorkommen, um sie zu korrigieren.',
@@ -31,5 +31,5 @@ export default {
     csv: ['Verweisende Seite', 'Seitentitel', 'Linktext', 'Kontext', 'Defekter Link', 'Code', 'Grund', 'Vorkommen auf der Seite']
   },
   nav: {home: 'Startseite', howItWorks: 'So funktioniert’s', faq: 'FAQ', blog: 'Blog', about: 'Über uns', privacy: 'Datenschutzerklärung', help: 'Hilfe und nützliche Links', feedback: 'Feedback senden', github: 'GitHub', sourceCode: 'Quellcode auf GitHub', license: 'MIT-Lizenz', contribute: 'Mitwirken', bugs: 'Fehler melden', menu: 'Menü', language: 'Sprache', en: ' (Englisch)', close: 'Schließen'},
-  features: ['Scan einer ganzen Website (bis zu 100 Seiten) oder einer einzelnen Seite', 'Prüfung interner und externer Links', 'Optionale Prüfung von Bildern', 'Seite und Linktext jedes defekten Links', 'Folgt Weiterleitungen (bis zu 5)', 'Ignoriert Bot-Sperren (401, 403, 429, 999) bei externen Links', 'Bericht kopieren oder als CSV exportieren']
+  features: ['Scan einer ganzen Website (bis zu 200 Seiten) oder einer einzelnen Seite', 'Prüfung interner und externer Links', 'Optionale Prüfung von Bildern', 'Seite und Linktext jedes defekten Links', 'Folgt Weiterleitungen (bis zu 5)', 'Ignoriert Bot-Sperren (401, 403, 429, 999) bei externen Links', 'Bericht kopieren oder als CSV exportieren']
 };
