@@ -1,7 +1,7 @@
 // English (reference language). Placeholders: {repo} {issues} {license} {contrib} {how} {faq} {google}
 export default {
   lang: 'en', dir: 'ltr', locale: 'en_US', path: '/', native: 'English',
-  title: 'Free broken link checker – Check broken links on your website',
+  title: 'Free Broken Link Checker – Check Broken Links on Your Website',
   description: 'Check broken links on your website with our free, open-source broken link checker. No signup, no installation required.',
   h1: 'Free Broken Link Checker',
   lead: 'Check broken links on your website with our free, open-source online tool. Find dead links and 404 errors. No signup, no installation required.',
