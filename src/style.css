@@ -3,10 +3,8 @@
    COLOUR+TYPE white and greys with one colour, the brand indigo; DM Sans (self-hosted) */
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/__FONT__) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/__MONO__) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-/* Arial tuned to DM Sans metrics: no layout shift when the web font arrives */
-@font-face{font-family:"DM Sans Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:105.69%;ascent-override:93.86%;descent-override:29.33%;line-gap-override:0%}
 :root{color-scheme:light dark;
-  --font:"DM Sans","DM Sans Fallback",system-ui,sans-serif;
+  --font:'DM Sans',system-ui,Arial,Helvetica,sans-serif;
   --bg:light-dark(#fff,#0c0b1d);--card:light-dark(#f8f9fb,#15142c);--panel:light-dark(#fff,#15142c);
   --ink:light-dark(#111827,#ecebf7);--muted:light-dark(#5b6170,#a4a3bd);
   --line:light-dark(#e6e8ee,#2a2848);--soft:light-dark(#f1f2f6,#1f1d3a);
@@ -45,7 +43,7 @@ main:has(.hero){container-type:inline-size}
 .hero h1[style]{--hw:min(100cqi - 2 * clamp(8px,5cqi - 12px,72px),1100px);width:var(--hw);margin-inline:calc((100% - var(--hw)) / 2);white-space:nowrap;font-size:min(60px,var(--hw) / var(--w))}
 @container (min-width:600px){.hero h1[style]{font-size:min(60px,var(--hw) / var(--W))}}
 :lang(ar) .hero h1[style]{white-space:normal}
-.sug{display:flex;justify-content:center;align-items:center;gap:4px;margin:24px auto 18px;font-size:15px}
+.sug{display:flex;justify-content:center;align-items:center;gap:4px;margin:36px auto 18px;font-size:15px}
 .sug a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--blueBg);color:var(--blue);font-weight:600;text-decoration:none}
 .sug a:hover{text-decoration:underline}
 .sug button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);font:20px/1 var(--font);cursor:pointer}

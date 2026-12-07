@@ -8,7 +8,7 @@ export default {
   ogAlt: 'Free Broken Link Checker: find dead links and 404 errors on your website',
   banner: 'View this site in English',
   ui: {
-    skip: 'Skip to the checker', cardTitle: 'Check Broken Links on Your Website', inputLabel: 'URL of the website or page to check',
+    skip: 'Skip to the checker', cardTitle: 'Check broken links on your website', inputLabel: 'URL of the website or page to check',
     options: 'Check options', scopeSite: 'Whole site (up to 100 pages)', scopePage: 'This page only',
     ext: 'Include external links', img: 'Also check images', stop: 'Stop', results: 'Results',
     statBroken: 'Broken links', statPages: 'Pages scanned', statLinks: 'Links checked',
