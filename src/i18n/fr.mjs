@@ -1,6 +1,6 @@
 export default {
   lang: 'fr', dir: 'ltr', locale: 'fr_FR', path: '/fr/', native: 'Français',
-  title: 'Vérificateur de liens cassés gratuit – Testez les liens de votre site',
+  title: 'Vérificateur de liens cassés gratuit – Sans inscription & open source',
   description: 'Vérifiez les liens cassés de votre site avec notre outil gratuit et open source. Sans inscription, sans installation.',
   h1: 'Vérificateur de liens cassés gratuit',
   lead: 'Trouvez les liens cassés de votre site avec notre outil en ligne gratuit et open source. Repérez les liens morts et les erreurs 404. Sans inscription, sans installation.',

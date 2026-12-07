@@ -1,6 +1,6 @@
 export default {
   lang: 'es', dir: 'ltr', locale: 'es_ES', path: '/es/', native: 'Español',
-  title: 'Comprobador de enlaces rotos gratis – Revisa los enlaces de tu web',
+  title: 'Comprobador de enlaces rotos gratis – Sin registro y de código abierto',
   description: 'Comprueba los enlaces rotos de tu sitio web con nuestra herramienta gratuita y de código abierto. Sin registro, sin instalación.',
   h1: 'Comprobador de enlaces rotos gratis',
   lead: 'Comprueba los enlaces rotos de tu sitio web con nuestra herramienta online gratuita y de código abierto. Encuentra enlaces muertos y errores 404. Sin registro, sin instalación.',

@@ -1,6 +1,6 @@
 export default {
   lang: 'de', dir: 'ltr', locale: 'de_DE', path: '/de/', native: 'Deutsch',
-  title: 'Kostenloser Broken Link Checker – Defekte Links auf Websites finden',
+  title: 'Kostenloser Broken Link Checker – Ohne Anmeldung & Open Source',
   description: 'Prüfen Sie Ihre Website mit unserem kostenlosen Open-Source-Tool auf defekte Links. Ohne Anmeldung, ohne Installation.',
   h1: 'Kostenloser Broken Link Checker',
   lead: 'Finden Sie defekte Links auf Ihrer Website mit unserem kostenlosen Open-Source-Onlinetool. Entdecken Sie tote Links und 404-Fehler. Ohne Anmeldung, ohne Installation.',

@@ -1,6 +1,6 @@
 export default {
   lang: 'pt', dir: 'ltr', locale: 'pt_BR', path: '/pt/', native: 'Português',
-  title: 'Verificador de links quebrados grátis – Verifique os links do seu site',
+  title: 'Verificador de links quebrados grátis – Sem cadastro e código aberto',
   description: 'Verifique os links quebrados do seu site com nossa ferramenta gratuita e de código aberto. Sem cadastro, sem instalação.',
   h1: 'Verificador de links quebrados grátis',
   lead: 'Verifique os links quebrados do seu site com nossa ferramenta online gratuita e de código aberto. Encontre links mortos e erros 404. Sem cadastro, sem instalação.',
