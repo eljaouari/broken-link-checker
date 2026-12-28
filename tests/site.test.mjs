@@ -18,7 +18,8 @@ let failures = 0, checks = 0;
 const ok = (cond, msg) => { checks++; if (!cond) { failures++; console.error('  ✗ ' + msg); } };
 
 const walk = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-const htmlFiles = walk(DIST).filter(f => f.endsWith('.html'));
+// Search engine verification files (google…html) are not pages.
+const htmlFiles = walk(DIST).filter(f => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(path.basename(f)));
 const urlPath = f => '/' + path.relative(DIST, f).replace(/index\.html$/, '').replace(/\\/g, '/');
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
 const tags = (html, name) => html.match(new RegExp(`<${name}\\b[^>]*>`, 'g')) || [];

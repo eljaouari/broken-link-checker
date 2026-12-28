@@ -38,7 +38,7 @@ const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 /* ---------- assets ---------- */
 fs.rmSync(DIST, {recursive: true, force: true});
 fs.mkdirSync(DIST, {recursive: true});
-for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og.png']) fs.copyFileSync(path.join(ROOT, 'src/static', f), path.join(DIST, f));
+for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og.png', 'google96f9feb634268f08.html']) fs.copyFileSync(path.join(ROOT, 'src/static', f), path.join(DIST, f));
 fs.copyFileSync(path.join(ROOT, 'server/check.php'), path.join(DIST, 'check.php'));
 
 const fontBuf = fs.readFileSync(path.join(ROOT, 'src/static/assets/dm-sans-latin.woff2'));
